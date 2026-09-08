@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SDS Library - File Browser</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header>
+    <h1>SDS Library — File Browser</h1>
+    <p class="subtitle">Organized view of files in the SDS-Library repository</p>
+    <div class="controls">
+      <input id="search" placeholder="Search filenames or paths..." />
+      <select id="typeFilter">
+        <option value="all">All file types</option>
+        <option value="pdf">PDF</option>
+        <option value="md">Markdown</option>
+        <option value="img">Images</option>
+      </select>
+      <button id="refresh">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stats" class="stats"></section>
+    <section id="browser" class="browser"></section>
+  </main>
+
+  <footer>
+    <p>Repository: <a href="https://github.com/Hussain19911/SDS-Library" target="_blank">Hussain19911/SDS-Library</a> — branch: main</p>
+  </footer>
+
+  <script src="assets/sds.js"></script>
+</body>
+</html>
