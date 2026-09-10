@@ -1,53 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SDS Library - File Browser</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDS Library - Sulzer Saudi Services</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <header>
-    <h1>SDS Library — File Browser</h1>
-    <p class="subtitle">Organized view of files in the SDS-Library repository</p>
-    <div class="controls">
-      <input id="search" placeholder="Search filenames or paths..." />
-      <select id="typeFilter">
-        <option value="all">All file types</option>
-        <option value="pdf">PDF</option>
-        <option value="md">Markdown</option>
-        <option value="img">Images</option>
-      </select>
-      <button id="refresh">Refresh</button>
+    <div class="header-content">
+      <div class="header-left">
+        <h1><i class="fas fa-file-pdf"></i> SDS Library</h1>
+        <p class="subtitle">Safety Data Sheets Repository - Sulzer Saudi Services</p>
+      </div>
+      <div class="header-right">
+        <span class="info-badge"><i class="fas fa-info-circle"></i> All documents open in new tab</span>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section id="stats" class="stats"></section>
+  <nav class="controls-bar">
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input id="searchInput" type="text" placeholder="Search by chemical name or category..." autocomplete="off">
+      <button id="clearSearch" class="clear-btn" style="display:none;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="filter-controls">
+      <select id="categoryFilter" class="filter-select">
+        <option value="all">All Categories</option>
+        <option value="Adhesives">Adhesives & Sealants</option>
+        <option value="Oils">Oils & Lubricants</option>
+        <option value="Paints">Paints & Coatings</option>
+        <option value="Cleaners">Cleaners & Degreasers</option>
+        <option value="Gases">Gases</option>
+        <option value="Testing">Testing & NDT Products</option>
+        <option value="Compounds">Compounds & Pastes</option>
+      </select>
+      <button id="refreshBtn" class="refresh-btn" title="Refresh data"><i class="fas fa-sync-alt"></i></button>
+    </div>
+  </nav>
 
-    <div class="layout">
-      <section id="browser" class="browser"></section>
-
-      <aside id="preview" class="preview">
-        <div class="preview-toolbar">
-          <div id="previewTitle" class="preview-title">Select a file to preview</div>
-          <div class="preview-actions">
-            <a id="openRaw" class="btn" target="_blank" rel="noopener">Open raw</a>
-            <a id="download" class="btn" download>Download</a>
-          </div>
-        </div>
-        <div id="previewContent" class="preview-content">
-          <div class="empty">No file selected</div>
-        </div>
-      </aside>
+  <main class="container">
+    <section id="stats" class="stats-section"></section>
+    
+    <div class="content-wrapper">
+      <section id="browser" class="browser">
+        <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading SDS documents...</div>
+      </section>
     </div>
   </main>
 
   <footer>
-    <p>Repository: <a href="https://github.com/Hussain19911/SDS-Library" target="_blank">Hussain19911/SDS-Library</a> — branch: main</p>
+    <p>&copy; 2024 Sulzer Saudi Services - SDS Library. All Safety Data Sheets are for internal use.</p>
+    <p><a href="https://github.com/Hussain19911/SDS-Library" target="_blank"><i class="fas fa-github"></i> Repository</a></p>
   </footer>
 
-  <!-- Lightweight markdown renderer + sanitizer -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
   <script src="assets/sds.js"></script>
