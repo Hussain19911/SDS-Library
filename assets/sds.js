@@ -28,8 +28,9 @@
   let allFiles = [];
 
   function categorizeFile(filename) {
+    const normalizedFilename = filename.toLowerCase();
     for (const [category, keywords] of Object.entries(CATEGORIES)) {
-      if (keywords.some(kw => filename.includes(kw))) {
+      if (keywords.some(kw => normalizedFilename.includes(kw.toLowerCase()))) {
         return category;
       }
     }
@@ -52,7 +53,7 @@
       const data = await res.json();
       
       allFiles = (data.tree || [])
-        .filter(t => t.type === 'blob' && t.path.endsWith('.pdf'))
+        .filter(t => t.type === 'blob' && /\.pdf$/i.test(t.path))
         .map(t => ({
           name: t.path.split('/').pop(),
           path: t.path,
